@@ -231,6 +231,12 @@ details[open]>summary{margin-bottom:10px}
 .th-mono .pwt td.dd,.th-mono .pdw{background:#fff!important;color:#111!important}.th-mono .pwt td.dd b{color:#111!important}
 .th-mono .pwt td.p{background:#fff!important}.th-mono .nl{border-color:#111!important}
 .th-mono .pwt .nc{color:#111}
+
+.nc{font-weight:700}
+.pwt td.p,.wt td.x.p{background:#fff!important}
+.pwt .nc,.th-dark .pwt .nc,.th-dark .pwt td.p .nc{color:inherit}
+.th-dark .nl{color:#fff}
+.th-mono .pwt .nc,.th-mono .nc{color:#111!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -519,11 +525,12 @@ function EN(t){return String(t).replace(/[০-৯]/g,c=>'০১২৩৪৫৬�
 function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast noprint';document.body.appendChild(e);}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>{e.style.display='none';},3500);}
 function shortD(k){const x=pd(k);return BN(x.getDate())+' '+MO[x.getMonth()].slice(0,3);}
 const PCOL=['#e11d48','#2563eb','#059669','#d97706','#7c3aed','#0891b2','#db2777','#65a30d','#ea580c','#4f46e5','#0d9488','#a21caf','#b45309','#475569','#be123c','#1d4ed8'];
+function pc(v){return PCOL[v%PCOL.length];}
 const DCOL=['#e11d48','#2563eb','#059669','#d97706','#7c3aed','#0891b2','#db2777'];
 function dc(k){return DCOL[(pd(k).getDay()+1)%7];}
 function tnt(c,a){const n=parseInt(c.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 function rn(v){const s=snn(S[v]),k=s.indexOf('/');return k<0?s:s.slice(0,k).replace(/^নারী /,'')+' '+s.slice(k+1);}
-function chips(y,si){return names(y,si).map(v=>v==null?'—':'<span class="nc">'+rn(v)+'</span>').join('');}
+function chips(y,si){return names(y,si).map(v=>v==null?'—':'<span class="nc" style="color:'+pc(v)+'">'+rn(v)+'</span>').join('');}
 function legend(ds){const u=[];ds.forEach(k=>(st.days[k].assign||[]).forEach(a=>a.forEach(v=>{if(v!=null&&u.indexOf(v)<0)u.push(v);})));u.sort((a,b)=>a-b);return u.length?'<div class="lgd">'+u.map(v=>'<span class="nc" style="background:'+pc(v)+'">'+rn(v)+'</span>').join('')+'</div>':'';}
 const COL=['#c9a84c','#1e4a8a','#7b4fb3','#0a1628'];
 function names(day,si){return ((day.assign||[])[si]||[]).map(v=>v==null?null:v);}
@@ -669,7 +676,7 @@ function weekTable(wd,auto){
   let h='<div class="card"><h3>'+(auto?'সাপ্তাহিক তালিকা <span class="mut">অটো জমা</span>':'বাছা দিনের ডিউটি <span class="mut">দিন ছুঁয়ে বদলান</span>')+'</h3><div style="overflow-x:auto"><table class="wt"><tr><th></th>'+st.shifts.map((s,i)=>'<th>'+BN(i+1)+'<br><small>'+EN(s.t).split('-')[0]+'</small></th>').join('')+'</tr>';
   wd.forEach(k=>{const y=st.days[k],x=pd(k);
     h+='<tr onclick="editDay(\''+k+'\')"'+(k===tk?' class="t"':'')+'><td class="d" style="color:'+dc(k)+';border-left:5px solid '+dc(k)+'">'+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+(wd.some(z=>z.slice(0,7)!==k.slice(0,7))?'<small style="font-weight:400;color:var(--mut)"> '+MO[x.getMonth()].slice(0,3)+'</small>':'')+(y?'<i class="'+(y.fin?'f':'d')+'"></i>':'')+'</td>';
-    st.shifts.forEach((s,si)=>{h+=y&&(y.assign||[])[si]?'<td class="x p" style="background:'+tnt(dc(k),.16)+'">'+chips(y,si)+'</td>':'<td class="x e">—</td>';});
+    st.shifts.forEach((s,si)=>{h+=y&&(y.assign||[])[si]?'<td class="x p" style="background:#fff">'+chips(y,si)+'</td>':'<td class="x e">—</td>';});
     h+='</tr>';});
   return h+'</table></div><div class="acts"><button class="btn g" onclick="finWeek(\''+(auto?'a':'')+'\')">✔ সব ফাইনাল</button><button class="btn p" onclick="openShW(\''+(auto?'a':'')+'\')">↗ সাপ্তাহিক শেয়ার</button></div></div>';
 }
@@ -732,7 +739,7 @@ function cardW(){const ds=wdays();
   const multi=ds.some(k=>k.slice(0,7)!==ds[0].slice(0,7));
   thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="pt">সাপ্তাহিক ডিউটি বণ্টন</div><div class="pd">'+shortD(ds[0])+(ds.length>1?' – '+shortD(ds[ds.length-1]):'')+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
   if(WL==='t'){h+='<table class="pwt"><tr><th></th>'+st.shifts.map((s,i)=>'<th style="background:'+COL[i%4]+'">'+BN(i+1)+'<br><small>'+EN(s.t).replace('-','–')+'</small></th>').join('')+'</tr>';
-    ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd" style="background:'+dc(k)+';color:#fff">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p" style="background:'+tnt(dc(k),.2)+'">'+chips(y,si)+'</td>').join('')+'</tr>';});
+    ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd" style="background:'+dc(k)+';color:#fff">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p" style="background:#fff">'+chips(y,si)+'</td>').join('')+'</tr>';});
     h+='</table>';}
   else{ds.forEach(k=>{const y=st.days[k];h+='<div class="pdw" style="background:'+dc(k)+';color:#fff">'+dstr(k)+'</div>';st.shifts.forEach((s,si)=>{h+='<div class="pr cmp"><span class="pk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div class="px"><div class="ptm">'+EN(s.t)+'</div><div class="pn">'+(names(y,si).map(v=>'<div class="nl" style="border-color:'+dc(k)+'">'+(v==null?'—':fnm(S[v]))+'</div>').join('')||'—')+'</div></div></div>';});});}
   $('pc').innerHTML=h+'</div><div class="pf">Powered By- আইসিটি শাখা,বিপিএ,সারদা,রাজশাহী।<br>All Rights Reserved @2026</div><div class="psig">ইনচার্জ<br>আইসিটি শাখা<br>বিপিএ, সারদা, রাজশাহী</div></div>';}
