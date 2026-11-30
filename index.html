@@ -256,6 +256,33 @@ details[open]>summary{margin-bottom:10px}
 .pwt th.cth{background:none!important;color:#0a1628;font-weight:800;font-size:.78rem;vertical-align:middle;text-align:center;border:0}
 .th-dark .pwt th.cth{color:#f0d080}.th-mono .pwt th.cth{color:#111!important;background:#fff!important}
 .big .pwt th.cth{font-size:1.5rem}
+.pwt th.cth{background:linear-gradient(100deg,#c9a84c 0%,#1e4a8a 38%,#7b4fb3 68%,#0a1628 100%)!important;color:#fff!important;border-radius:14px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.th-dark .pwt th.cth{color:#fff!important}
+.th-mono .pwt th.cth{background:#fff!important;color:#111!important;text-shadow:none}
+.pwt th.cth{background:none!important;padding:0!important;border-radius:0;text-shadow:none}
+.cq{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:100%;min-height:70px}
+.cq i{display:block;border-radius:9px}
+.cq b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-size:.8rem;text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.1}
+.big .cq{gap:6px;min-height:228px}.big .cq i{border-radius:16px}.big .cq b{font-size:1.55rem}
+.th-mono .cq i{background:#fff!important;border:1.5px solid #111}.th-mono .cq b{color:#111;text-shadow:none}
+.pwt th.cth{position:relative}
+.cq,.big .cq{position:absolute;left:0;right:0;top:0;bottom:0;height:auto;min-height:0}
+.cq{gap:3px}.big .cq{gap:6px}
+.cq i{border-radius:6px}.big .cq i{border-radius:12px}
+.cq b{left:50%;right:auto;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(10,22,40,.82);padding:3px 8px;border-radius:8px;text-shadow:none;border:1.5px solid #fff}
+.big .cq b{padding:6px 16px;border-radius:14px;border-width:3px}
+.th-mono .cq b{background:#fff;border-color:#111}
+.cq{display:flex!important;flex-direction:column;gap:0}
+.cq b{order:-1;position:static!important;transform:none!important;background:none!important;border:0!important;padding:0 0 3px!important;color:#0a1628;font-size:.8rem;text-shadow:none;flex:0 0 auto;text-align:center}
+.th-dark .cq b{color:#f0d080}.th-mono .cq b{color:#111}
+.cq .qg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.big .cq b{font-size:1.7rem;padding:0 0 8px!important}.big .cq .qg{gap:6px}
+.cq b{font-size:.68rem;padding:0 0 2px!important;line-height:1.1}
+.big .cq b{font-size:1.15rem;padding:0 0 4px!important}
+.cq .qg{gap:2px}.big .cq .qg{gap:5px}
+.cq i{border-radius:4px}.big .cq i{border-radius:9px}
+.cq i{border-radius:2px}.big .cq i{border-radius:3px}
+.big .cq b{font-size:1.3rem}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -763,7 +790,7 @@ function cardW(){const all=wdays(),ds=shDays();
   $('shd').innerHTML=all.map(k=>{const x=pd(k),on=!SHX[k]&&ds.indexOf(k)>=0;return '<button class="ch dsel'+(on?' on':'')+'" onclick="togShD(\''+k+'\')">'+(on?'✓ ':'')+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+'</button>';}).join('')+(ds.length<all.length?'<button class="ch" onclick="allShD()">সব</button>':'');
   const multi=ds.some(k=>k.slice(0,7)!==ds[0].slice(0,7));
   thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="po">বাংলাদেশ পুলিশ একাডেমী, সারদা, রাজশাহী</div><div class="pt">সিসিটিভি ডিউটি বন্টন</div><div class="pd">তারিখ- '+shRange(ds)+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
-  if(WL==='t'){h+='<table class="pwt"><tr><th class="cth">সময়কাল</th>'+st.shifts.map((s,i)=>'<th style="background:'+COL[i%4]+'">'+BN(i+1)+'<br><small>'+EN(s.t).replace('-','–')+'</small></th>').join('')+'</tr>';
+  if(WL==='t'){h+='<table class="pwt"><tr><th class="cth"><div class="cq"><b>সময়কাল</b><div class="qg"><i style="background:'+COL[0]+'"></i><i style="background:'+COL[1]+'"></i><i style="background:'+COL[2]+'"></i><i style="background:'+COL[3]+'"></i></div></div></th>'+st.shifts.map((s,i)=>'<th style="background:'+COL[i%4]+'">'+BN(i+1)+'<br><small>'+EN(s.t).replace('-','–')+'</small></th>').join('')+'</tr>';
     ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd" style="background:'+dc(k)+';color:#fff">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p" style="background:#fff">'+chips(y,si)+'</td>').join('')+'</tr>';});
     h+='</table>';}
   else{ds.forEach(k=>{const y=st.days[k];h+='<div class="pdw" style="background:'+dc(k)+';color:#fff">'+dstr(k)+'</div>';st.shifts.forEach((s,si)=>{h+='<div class="pr cmp"><span class="pk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div class="px"><div class="ptm">'+EN(s.t)+'</div><div class="pn">'+(names(y,si).map(v=>'<div class="nl" style="border-color:'+dc(k)+'">'+(v==null?'—':fnm(S[v]))+'</div>').join('')||'—')+'</div></div></div>';});});}
