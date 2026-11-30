@@ -242,6 +242,8 @@ details[open]>summary{margin-bottom:10px}
 .ph .pt{font-size:.95rem;line-height:1.3}.ph .pd{font-size:.88rem}
 .big .po{font-size:1.45rem;margin-bottom:6px}.big .ph .pt{font-size:1.5rem}.big .ph .pd{font-size:1.35rem;font-weight:700}
 .th-mono .po{color:#111}
+
+.ch.dsel{opacity:.55}.ch.dsel.on{opacity:1;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -335,7 +337,7 @@ details[open]>summary{margin-bottom:10px}
   <div class="sh-h noprint"><b>শেয়ার করুন</b><button class="x" onclick="closeSh()" aria-label="বন্ধ">✕</button></div>
   <div id="pc"></div>
   <div class="noprint">
-    <div id="shw" style="display:none"><div class="seg" id="shl"></div><div class="mut" style="margin:2px 2px 4px">আলাদা দিনের শেয়ার:</div><div class="qk" id="shd" style="margin-bottom:10px"></div></div>
+    <div id="shw" style="display:none"><div class="seg" id="shl"></div><div class="mut" style="margin:2px 2px 4px">কোন কোন দিন শেয়ার হবে (ছুঁয়ে বাছুন):</div><div class="qk" id="shd" style="margin-bottom:10px"></div></div>
     <div class="seg three" id="sht"></div>
     <div class="tiles">
       <button class="tile" onclick="shot()"><span class="ti" style="background:linear-gradient(135deg,#14305c,#1d4580)">🖼</span>ছবি শেয়ার</button>
@@ -733,17 +735,22 @@ function openSh(d){if(!st.days[d])return;shPush();$('shw').style.display='none';
 let WL='t';
 let WA='';
 function wdays(){return wlist(WA);}
-function openShW(a){WA=a||'';const ds=wdays();if(!ds.length){toast('বাছা দিনে ডিউটি নেই');return;}shPush();SHD='W';$('shw').style.display='block';$('pv').textContent='';cardW();$('sheet').classList.add('on');document.body.style.overflow='hidden';}
+let SHX={};
+function shDays(){const a=wdays(),b=a.filter(k=>!SHX[k]);return b.length?b:a;}
+function togShD(k){const a=wdays();if(!SHX[k]&&a.filter(x=>!SHX[x]).length<=1){toast('অন্তত ১ দিন থাকতে হবে');return;}SHX[k]=!SHX[k];cardW();}
+function allShD(){SHX={};cardW();}
+function shRange(ds){let c=true;for(let i=1;i<ds.length;i++){if((pd(ds[i])-pd(ds[i-1]))/864e5!==1)c=false;}return c?fD(ds[0])+(ds.length>1?'-'+fD(ds[ds.length-1]):''):ds.map(fD).join(', ');}
+function openShW(a){WA=a||'';SHX={};const ds=wdays();if(!ds.length){toast('বাছা দিনে ডিউটি নেই');return;}shPush();SHD='W';$('shw').style.display='block';$('pv').textContent='';cardW();$('sheet').classList.add('on');document.body.style.overflow='hidden';}
 function setWL(l){WL=l;cardW();}
-function msgW(){const ds=wdays();let t='*সিসিটিভি ডিউটি বণ্টন*\n'+shortD(ds[0])+(ds.length>1?' – '+shortD(ds[ds.length-1]):'')+'\n';
+function msgW(){const ds=shDays();let t='*সিসিটিভি ডিউটি বণ্টন*\n'+shortD(ds[0])+(ds.length>1?' – '+shortD(ds[ds.length-1]):'')+'\n';
   ds.forEach(k=>{const y=st.days[k];t+='\n*'+dstr(k)+'*\n';st.shifts.forEach((s,si)=>{t+=EN(s.t)+' : '+names(y,si).map(v=>v==null?'—':fnm(S[v])).join(', ')+'\n';});});
   return t+'\nআইসিটি শাখা, বিপিএ, সারদা, রাজশাহী';}
 function fD(k){const x=pd(k);return BN(x.getDate())+' '+MO[x.getMonth()];}
-function cardW(){const ds=wdays();
+function cardW(){const all=wdays(),ds=shDays();
   $('shl').innerHTML='<button class="'+(WL==='t'?'on':'')+'" onclick="setWL(\'t\')">ছক</button><button class="'+(WL==='l'?'on':'')+'" onclick="setWL(\'l\')">তালিকা (পূর্ণ নাম)</button>';
-  $('shd').innerHTML=ds.map(k=>{const x=pd(k);return '<button class="ch" onclick="openSh(\''+k+'\')">'+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+'</button>';}).join('');
+  $('shd').innerHTML=all.map(k=>{const x=pd(k),on=!SHX[k]&&ds.indexOf(k)>=0;return '<button class="ch dsel'+(on?' on':'')+'" onclick="togShD(\''+k+'\')">'+(on?'✓ ':'')+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+'</button>';}).join('')+(ds.length<all.length?'<button class="ch" onclick="allShD()">সব</button>':'');
   const multi=ds.some(k=>k.slice(0,7)!==ds[0].slice(0,7));
-  thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="po">বাংলাদেশ পুলিশ একাডেমী, সারদা, রাজশাহী</div><div class="pt">সিসিটিভি মনিটরিং রুমের সাপ্তাহিক ডিউটি বন্টন</div><div class="pd">সময়কাল- '+fD(ds[0])+(ds.length>1?'-'+fD(ds[ds.length-1]):'')+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
+  thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="po">বাংলাদেশ পুলিশ একাডেমী, সারদা, রাজশাহী</div><div class="pt">সিসিটিভি মনিটরিং রুমের সাপ্তাহিক ডিউটি বন্টন</div><div class="pd">সময়কাল- '+shRange(ds)+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
   if(WL==='t'){h+='<table class="pwt"><tr><th></th>'+st.shifts.map((s,i)=>'<th style="background:'+COL[i%4]+'">'+BN(i+1)+'<br><small>'+EN(s.t).replace('-','–')+'</small></th>').join('')+'</tr>';
     ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd" style="background:'+dc(k)+';color:#fff">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p" style="background:#fff">'+chips(y,si)+'</td>').join('')+'</tr>';});
     h+='</table>';}
