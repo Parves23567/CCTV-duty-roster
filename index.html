@@ -244,6 +244,9 @@ details[open]>summary{margin-bottom:10px}
 .th-mono .po{color:#111}
 
 .ch.dsel{opacity:.55}.ch.dsel.on{opacity:1;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.ph .po,.ph .pt,.ph .pd{white-space:nowrap}
+.ph .po{font-size:.66rem}.ph .pt{font-size:.9rem}.ph .pd{font-size:.76rem}
+.big .ph .po{font-size:1.45rem}.big .ph .pt{font-size:2rem}.big .ph .pd{font-size:1.5rem}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -750,7 +753,7 @@ function cardW(){const all=wdays(),ds=shDays();
   $('shl').innerHTML='<button class="'+(WL==='t'?'on':'')+'" onclick="setWL(\'t\')">ছক</button><button class="'+(WL==='l'?'on':'')+'" onclick="setWL(\'l\')">তালিকা (পূর্ণ নাম)</button>';
   $('shd').innerHTML=all.map(k=>{const x=pd(k),on=!SHX[k]&&ds.indexOf(k)>=0;return '<button class="ch dsel'+(on?' on':'')+'" onclick="togShD(\''+k+'\')">'+(on?'✓ ':'')+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+'</button>';}).join('')+(ds.length<all.length?'<button class="ch" onclick="allShD()">সব</button>':'');
   const multi=ds.some(k=>k.slice(0,7)!==ds[0].slice(0,7));
-  thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="po">বাংলাদেশ পুলিশ একাডেমী, সারদা, রাজশাহী</div><div class="pt">সিসিটিভি মনিটরিং রুমের সাপ্তাহিক ডিউটি বন্টন</div><div class="pd">সময়কাল- '+shRange(ds)+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
+  thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="po">বাংলাদেশ পুলিশ একাডেমী, সারদা, রাজশাহী</div><div class="pt">সিসিটিভি ডিউটি বন্টন</div><div class="pd">সময়কাল- '+shRange(ds)+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
   if(WL==='t'){h+='<table class="pwt"><tr><th></th>'+st.shifts.map((s,i)=>'<th style="background:'+COL[i%4]+'">'+BN(i+1)+'<br><small>'+EN(s.t).replace('-','–')+'</small></th>').join('')+'</tr>';
     ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd" style="background:'+dc(k)+';color:#fff">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p" style="background:#fff">'+chips(y,si)+'</td>').join('')+'</tr>';});
     h+='</table>';}
