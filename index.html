@@ -192,6 +192,45 @@ details[open]>summary{margin-bottom:10px}
 .th-dark .pwt td.p{background:none}.th-dark .nl{color:#fff}
 .big .nc{font-size:1.02rem;padding:9px 3px}.big .lgd .nc{font-size:.9rem;padding:5px 12px}
 .pb .lgd{padding-top:6px}
+
+.pwt th small{font-size:.74rem!important;font-weight:700}.pr.cmp .ptm,.ptm{font-weight:700}
+.pf{line-height:1.5}
+.big .pwt th{font-size:1.45rem}.big .pwt th small{font-size:1.3rem!important;margin-top:2px;display:block}
+.big .ptm{font-size:2rem}.big .pr.cmp .ptm{font-size:1.55rem}
+.big .pf{font-size:.95rem}
+@media print{.pwt th small{font-size:1.1rem!important}.pf{font-size:.8rem}}
+.big .pwt th small{font-size:1.02rem!important;white-space:nowrap;letter-spacing:-.4px;margin-top:3px}
+.big .pf{font-size:.82rem}
+
+#sht{grid-template-columns:repeat(3,1fr)}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.th-mono{background:#fff;border:3px solid #111;border-radius:6px}
+.th-mono .ph{background:#fff;border-bottom:3px solid #111}.th-mono .ph img{filter:grayscale(1) contrast(1.15)}
+.th-mono .pt,.th-mono .pd{color:#111}
+.th-mono .pb{background-color:#fff;background-image:none!important}
+.th-mono .pf{background:#fff;color:#111;border-top:2px solid #111}
+.th-mono .pk{background:#fff!important;color:#111;border:2px solid #111}
+.th-mono .ptm{color:#111}.th-mono .pn{color:#111}.th-mono .pr{border-bottom:1px solid #111}
+.th-mono .pwt{border-spacing:0;border:2px solid #111}
+.th-mono .pwt th{background:#fff!important;color:#111;border:1.5px solid #111;border-radius:0}
+.th-mono .pwt td{background:#fff;color:#111;border:1.5px solid #111;border-radius:0;padding:6px 2px}
+.th-mono .pwt td.dd{background:#fff;color:#111}.th-mono .pwt td.dd b{color:#111}
+.th-mono .pwt td.p{padding:0}
+.th-mono .nc{background:#fff!important;color:#111;text-shadow:none;border-radius:0;font-weight:600;margin:0;padding:8px 3px}
+.th-mono .pdw{background:#fff;color:#111;border:1.5px solid #111;border-radius:0}
+.th-mono .nl{border-left:4px solid #111}
+.th-mono .psig{color:#111}
+.big.th-mono .pwt td{padding:0}
+
+.nc{background:none!important;color:var(--ink);text-shadow:none;font-weight:600;padding:6px 2px;margin:0}
+.pwt .nc{color:#0a1628}.th-dark .pwt .nc,.th-dark .pwt td.p .nc{color:#fff}
+.pwt td.dd{color:#fff}.pwt td.dd b{color:#fff!important}
+.wt td.d{padding-left:6px}
+.pdw b,.pdw{text-shadow:none}
+.th-dark .pwt td.dd,.th-dark .pdw{color:#fff}.th-dark .pwt td.p{background-blend-mode:normal}
+.th-mono .pwt td.dd,.th-mono .pdw{background:#fff!important;color:#111!important}.th-mono .pwt td.dd b{color:#111!important}
+.th-mono .pwt td.p{background:#fff!important}.th-mono .nl{border-color:#111!important}
+.th-mono .pwt .nc{color:#111}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -286,7 +325,7 @@ details[open]>summary{margin-bottom:10px}
   <div id="pc"></div>
   <div class="noprint">
     <div id="shw" style="display:none"><div class="seg" id="shl"></div><div class="mut" style="margin:2px 2px 4px">আলাদা দিনের শেয়ার:</div><div class="qk" id="shd" style="margin-bottom:10px"></div></div>
-    <div class="seg" id="sht"></div>
+    <div class="seg three" id="sht"></div>
     <div class="tiles">
       <button class="tile" onclick="shot()"><span class="ti" style="background:linear-gradient(135deg,#14305c,#1d4580)">🖼</span>ছবি শেয়ার</button>
       <button class="tile" onclick="shot(1)"><span class="ti" style="background:#7c3aed">⬇</span>ছবি সেভ</button>
@@ -480,9 +519,11 @@ function EN(t){return String(t).replace(/[০-৯]/g,c=>'০১২৩৪৫৬�
 function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast noprint';document.body.appendChild(e);}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>{e.style.display='none';},3500);}
 function shortD(k){const x=pd(k);return BN(x.getDate())+' '+MO[x.getMonth()].slice(0,3);}
 const PCOL=['#e11d48','#2563eb','#059669','#d97706','#7c3aed','#0891b2','#db2777','#65a30d','#ea580c','#4f46e5','#0d9488','#a21caf','#b45309','#475569','#be123c','#1d4ed8'];
-function pc(v){return PCOL[v%PCOL.length];}
+const DCOL=['#e11d48','#2563eb','#059669','#d97706','#7c3aed','#0891b2','#db2777'];
+function dc(k){return DCOL[(pd(k).getDay()+1)%7];}
+function tnt(c,a){const n=parseInt(c.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 function rn(v){const s=snn(S[v]),k=s.indexOf('/');return k<0?s:s.slice(0,k).replace(/^নারী /,'')+' '+s.slice(k+1);}
-function chips(y,si){return names(y,si).map(v=>v==null?'—':'<span class="nc" style="background:'+pc(v)+'">'+rn(v)+'</span>').join('');}
+function chips(y,si){return names(y,si).map(v=>v==null?'—':'<span class="nc">'+rn(v)+'</span>').join('');}
 function legend(ds){const u=[];ds.forEach(k=>(st.days[k].assign||[]).forEach(a=>a.forEach(v=>{if(v!=null&&u.indexOf(v)<0)u.push(v);})));u.sort((a,b)=>a-b);return u.length?'<div class="lgd">'+u.map(v=>'<span class="nc" style="background:'+pc(v)+'">'+rn(v)+'</span>').join('')+'</div>':'';}
 const COL=['#c9a84c','#1e4a8a','#7b4fb3','#0a1628'];
 function names(day,si){return ((day.assign||[])[si]||[]).map(v=>v==null?null:v);}
@@ -627,10 +668,10 @@ function weekTable(wd,auto){
   if(!any)return '<div class="card empty" style="padding:16px">বাছা দিনগুলোতে ডিউটি বণ্টন হয়নি। উপরের বোতাম চাপুন।</div>';
   let h='<div class="card"><h3>'+(auto?'সাপ্তাহিক তালিকা <span class="mut">অটো জমা</span>':'বাছা দিনের ডিউটি <span class="mut">দিন ছুঁয়ে বদলান</span>')+'</h3><div style="overflow-x:auto"><table class="wt"><tr><th></th>'+st.shifts.map((s,i)=>'<th>'+BN(i+1)+'<br><small>'+EN(s.t).split('-')[0]+'</small></th>').join('')+'</tr>';
   wd.forEach(k=>{const y=st.days[k],x=pd(k);
-    h+='<tr onclick="editDay(\''+k+'\')"'+(k===tk?' class="t"':'')+'><td class="d">'+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+(wd.some(z=>z.slice(0,7)!==k.slice(0,7))?'<small style="font-weight:400;color:var(--mut)"> '+MO[x.getMonth()].slice(0,3)+'</small>':'')+(y?'<i class="'+(y.fin?'f':'d')+'"></i>':'')+'</td>';
-    st.shifts.forEach((s,si)=>{h+=y&&(y.assign||[])[si]?'<td class="x p">'+chips(y,si)+'</td>':'<td class="x e">—</td>';});
+    h+='<tr onclick="editDay(\''+k+'\')"'+(k===tk?' class="t"':'')+'><td class="d" style="color:'+dc(k)+';border-left:5px solid '+dc(k)+'">'+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+(wd.some(z=>z.slice(0,7)!==k.slice(0,7))?'<small style="font-weight:400;color:var(--mut)"> '+MO[x.getMonth()].slice(0,3)+'</small>':'')+(y?'<i class="'+(y.fin?'f':'d')+'"></i>':'')+'</td>';
+    st.shifts.forEach((s,si)=>{h+=y&&(y.assign||[])[si]?'<td class="x p" style="background:'+tnt(dc(k),.16)+'">'+chips(y,si)+'</td>':'<td class="x e">—</td>';});
     h+='</tr>';});
-  return h+'</table></div>'+legend(wd)+'<div class="acts"><button class="btn g" onclick="finWeek(\''+(auto?'a':'')+'\')">✔ সব ফাইনাল</button><button class="btn p" onclick="openShW(\''+(auto?'a':'')+'\')">↗ সাপ্তাহিক শেয়ার</button></div></div>';
+  return h+'</table></div><div class="acts"><button class="btn g" onclick="finWeek(\''+(auto?'a':'')+'\')">✔ সব ফাইনাল</button><button class="btn p" onclick="openShW(\''+(auto?'a':'')+'\')">↗ সাপ্তাহিক শেয়ার</button></div></div>';
 }
 function togAbs(i){const j=ABS.indexOf(i);if(j>=0)ABS.splice(j,1);else ABS.push(i);const y=st.days[CUR];if(y&&!y.fin){/* শুধু বণ্টনের সময় প্রযোজ্য */}renderDo();}
 function chg(d,si,p,v){st.days[d].assign[si][p]=v===''?undefined:+v;st.days[d].ts=Date.now();save();if(st.days[d].fin)toast('✔ ফাইনাল তালিকায় সংশোধন সেভ হয়েছে');}
@@ -689,19 +730,19 @@ function cardW(){const ds=wdays();
   $('shl').innerHTML='<button class="'+(WL==='t'?'on':'')+'" onclick="setWL(\'t\')">ছক</button><button class="'+(WL==='l'?'on':'')+'" onclick="setWL(\'l\')">তালিকা (পূর্ণ নাম)</button>';
   $('shd').innerHTML=ds.map(k=>{const x=pd(k);return '<button class="ch" onclick="openSh(\''+k+'\')">'+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+'</button>';}).join('');
   const multi=ds.some(k=>k.slice(0,7)!==ds[0].slice(0,7));
-  thSeg();let h='<div class="pcard'+(CT==='d'?' th-dark':'')+'" id="pcard"><div class="ph"><img alt="" src="'+LOGO1+'"><div class="phc"><div class="pt">সাপ্তাহিক ডিউটি বণ্টন</div><div class="pd">'+shortD(ds[0])+(ds.length>1?' – '+shortD(ds[ds.length-1]):'')+'</div></div><img alt="" src="'+LOGO2+'"></div><div class="pb" style="background-image:'+PB()+'">';
+  thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="pt">সাপ্তাহিক ডিউটি বণ্টন</div><div class="pd">'+shortD(ds[0])+(ds.length>1?' – '+shortD(ds[ds.length-1]):'')+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
   if(WL==='t'){h+='<table class="pwt"><tr><th></th>'+st.shifts.map((s,i)=>'<th style="background:'+COL[i%4]+'">'+BN(i+1)+'<br><small>'+EN(s.t).replace('-','–')+'</small></th>').join('')+'</tr>';
-    ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p">'+chips(y,si)+'</td>').join('')+'</tr>';});
-    h+='</table>'+legend(ds);}
-  else{ds.forEach(k=>{const y=st.days[k];h+='<div class="pdw">'+dstr(k)+'</div>';st.shifts.forEach((s,si)=>{h+='<div class="pr cmp"><span class="pk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div class="px"><div class="ptm">'+EN(s.t)+'</div><div class="pn">'+(names(y,si).map(v=>'<div class="nl" style="border-color:'+(v==null?'#999':pc(v))+'">'+(v==null?'—':fnm(S[v]))+'</div>').join('')||'—')+'</div></div></div>';});});}
-  $('pc').innerHTML=h+'</div><div class="pf">আইসিটি শাখা, বিপিএ, সারদা, রাজশাহী</div><div class="psig">ইনচার্জ<br>আইসিটি শাখা<br>বিপিএ, সারদা, রাজশাহী</div></div>';}
+    ds.forEach(k=>{const y=st.days[k],x=pd(k);h+='<tr><td class="dd" style="background:'+dc(k)+';color:#fff">'+DY[x.getDay()]+'<br><b>'+BN(x.getDate())+(multi?' '+MO[x.getMonth()].slice(0,3):'')+'</b></td>'+st.shifts.map((s,si)=>'<td class="p" style="background:'+tnt(dc(k),.2)+'">'+chips(y,si)+'</td>').join('')+'</tr>';});
+    h+='</table>';}
+  else{ds.forEach(k=>{const y=st.days[k];h+='<div class="pdw" style="background:'+dc(k)+';color:#fff">'+dstr(k)+'</div>';st.shifts.forEach((s,si)=>{h+='<div class="pr cmp"><span class="pk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div class="px"><div class="ptm">'+EN(s.t)+'</div><div class="pn">'+(names(y,si).map(v=>'<div class="nl" style="border-color:'+dc(k)+'">'+(v==null?'—':fnm(S[v]))+'</div>').join('')||'—')+'</div></div></div>';});});}
+  $('pc').innerHTML=h+'</div><div class="pf">Powered By- আইসিটি শাখা,বিপিএ,সারদা,রাজশাহী।<br>All Rights Reserved @2026</div><div class="psig">ইনচার্জ<br>আইসিটি শাখা<br>বিপিএ, সারদা, রাজশাহী</div></div>';}
 function closeSh(){if(history.state&&history.state.sh){history.back();return;}closeSh2();}
 window.addEventListener('popstate',function(e){const s=e.state||{v:'home'};if($('sheet').classList.contains('on')&&!s.sh)closeSh2();if(!s.sh&&s.v&&s.v!==CURV)go(s.v,true);});
 function closeSh2(){$('sheet').classList.remove('on');document.body.style.overflow='';}
 function card(d){const day=st.days[d];if(!day){$('pc').innerHTML='';return;}
-  thSeg();let h='<div class="pcard'+(CT==='d'?' th-dark':'')+'" id="pcard"><div class="ph"><img alt="" src="'+LOGO1+'"><div class="phc"><div class="pt">সিসিটিভি ডিউটি বণ্টন</div><div class="pd">'+rel(d)+dstr(d)+'</div></div><img alt="" src="'+LOGO2+'"></div><div class="pb" style="background-image:'+PB()+'">';
+  thSeg();let h='<div class="pcard'+TC()+'" id="pcard"><div class="ph"><img alt="" src="'+LG(1)+'"><div class="phc"><div class="pt">সিসিটিভি ডিউটি বণ্টন</div><div class="pd">'+rel(d)+dstr(d)+'</div></div><img alt="" src="'+LG(2)+'"></div><div class="pb" style="background-image:'+PB()+'">';
   st.shifts.forEach((s,si)=>{h+='<div class="pr"><span class="pk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div class="px"><div class="ptm">'+EN(s.t)+'</div><div class="pn">'+(names(day,si).map(v=>v==null?'—':fnm(S[v])).join('<br>')||'—')+'</div></div></div>';});
-  $('pc').innerHTML=h+'</div><div class="pf">আইসিটি শাখা, বিপিএ, সারদা, রাজশাহী</div><div class="psig">ইনচার্জ<br>আইসিটি শাখা<br>বিপিএ, সারদা, রাজশাহী</div></div>';}
+  $('pc').innerHTML=h+'</div><div class="pf">Powered By- আইসিটি শাখা,বিপিএ,সারদা,রাজশাহী।<br>All Rights Reserved @2026</div><div class="psig">ইনচার্জ<br>আইসিটি শাখা<br>বিপিএ, সারদা, রাজশাহী</div></div>';}
 function shot(dl){const el=$('pcard');if(!el)return;if(!window.html2canvas){alert('ছবি তৈরির জন্য ইন্টারনেট দরকার।');return;}
   toast('ছবি তৈরি হচ্ছে…');
   html2canvas(el,{scale:3,backgroundColor:'#ffffff',windowWidth:700,onclone:function(dc){var e=dc.getElementById('pcard');if(e)e.classList.add('big');}}).then(c=>c.toBlob(b=>{const f=new File([b],'cctv-duty.png',{type:'image/png'});
@@ -715,8 +756,12 @@ function mail(){location.href='mailto:?subject='+encodeURIComponent('সিস�
 function nat(){const t=STX();if(navigator.share)navigator.share({title:'সিসিটিভি ডিউটি',text:t}).catch(()=>{});else cp();}
 let CT='c';
 function setCT(t){CT=t;if(SHD==='W')cardW();else card(SHD);}
-function thSeg(){$('sht').innerHTML='<button class="'+(CT==='c'?'on':'')+'" onclick="setCT(\'c\')">☀ ক্লাসিক</button><button class="'+(CT==='d'?'on':'')+'" onclick="setCT(\'d\')">🌙 ডার্ক</button>';}
-function PB(){return CT==='d'?'linear-gradient(rgba(10,22,40,.9),rgba(10,22,40,.9)),url('+WM+')':'url('+WM+')';}
+function thSeg(){$('sht').innerHTML='<button class="'+(CT==='c'?'on':'')+'" onclick="setCT(\'c\')">☀ ক্লাসিক</button><button class="'+(CT==='d'?'on':'')+'" onclick="setCT(\'d\')">🌙 ডার্ক</button><button class="'+(CT==='m'?'on':'')+'" onclick="setCT(\'m\')">⬜ সাদাকালো</button>';}
+let GL1=null,GL2=null;
+function mkGray(src,inv,cb){const im=new Image();im.onload=function(){try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){let g=Math.round(.299*p[i]+.587*p[i+1]+.114*p[i+2]);if(inv)g=255-g;else g=Math.round((g-128)*1.25+128);g=Math.max(0,Math.min(255,g));p[i]=p[i+1]=p[i+2]=g;}x.putImageData(d,0,0);cb(c.toDataURL('image/png'));}catch(e){}};im.src=src;}
+function LG(n){return CT==='m'?((n===1?GL1:GL2)||(n===1?LOGO1:LOGO2)):(n===1?LOGO1:LOGO2);}
+function TC(){return CT==='d'?' th-dark':CT==='m'?' th-mono':'';}
+function PB(){if(CT==='m')return 'none';return CT==='d'?'linear-gradient(rgba(10,22,40,.9),rgba(10,22,40,.9)),url('+WM+')':'url('+WM+')';}
 function wa(){window.open('https://wa.me/?text='+encodeURIComponent(SHD==='W'?msgW():msg(SHD)),'_blank');}
 function cp(){const t=SHD==='W'?msgW():msg(SHD);
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('✔ কপি হয়েছে'),()=>alert('কপি করা যায়নি।'));}
@@ -736,6 +781,7 @@ function setTheme(t){if(t)document.documentElement.setAttribute('data-theme',t);
 function togTheme(){const dk=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);const t=dk?'light':'dark';try{localStorage.setItem('cctv_theme',t);}catch(e){}setTheme(t);}
 /* init */
 (function init(){
+  mkGray(LOGO1,true,function(u){GL1=u;});mkGray(LOGO2,false,function(u){GL2=u;});
   document.querySelectorAll('[data-logo]').forEach(i=>{i.src=i.dataset.logo==='1'?LOGO1:LOGO2;});
   let th=null;try{th=localStorage.getItem('cctv_theme');}catch(e){}setTheme(th);
   CUR=todayK();CM=CUR.slice(0,7);
