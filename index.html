@@ -283,6 +283,63 @@ details[open]>summary{margin-bottom:10px}
 .cq i{border-radius:4px}.big .cq i{border-radius:9px}
 .cq i{border-radius:2px}.big .cq i{border-radius:3px}
 .big .cq b{font-size:1.3rem}
+
+/* ===== v2 modern refresh ===== */
+:root{--r:22px;--glow:0 10px 28px -8px rgba(29,69,128,.55);--ease:cubic-bezier(.2,.8,.2,1);--glass:rgba(255,255,255,.72)}
+:root[data-theme=dark]{--glass:rgba(23,30,43,.72);--glow:0 10px 28px -8px rgba(80,130,220,.45)}
+body{background:radial-gradient(900px 420px at 85% -80px,rgba(201,168,76,.13),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(29,69,128,.10),transparent 60%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(420px 220px at 90% -20%,rgba(240,208,128,.28),transparent 65%),radial-gradient(380px 260px at 0% 110%,rgba(74,140,255,.28),transparent 65%),linear-gradient(155deg,#070f1d 0%,#12294f 60%,#1d4580 100%);border-radius:0 0 34px 34px;box-shadow:0 18px 40px -22px rgba(10,22,40,.7)}
+.hero img{filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.hero .ht b{letter-spacing:.2px;text-shadow:0 2px 12px rgba(240,208,128,.35)}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:600}
+.card{border-radius:var(--r);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(10,22,40,.04),0 14px 34px -18px rgba(10,22,40,.25);padding:16px}
+.card h3{font-size:1.02rem;font-weight:700;letter-spacing:.1px}
+.view.on>*{animation:up .45s var(--ease) both}.view.on>*:nth-child(2){animation-delay:.05s}.view.on>*:nth-child(3){animation-delay:.1s}.view.on>*:nth-child(4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* buttons */
+.btn{min-height:46px;padding:0 18px;border-radius:16px;font-weight:700;letter-spacing:.1px;border:1px solid color-mix(in srgb,var(--acc) 18%,transparent);background:var(--accb);color:var(--acc);position:relative;overflow:hidden;transition:transform .18s var(--ease),box-shadow .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.96);filter:brightness(.96)}
+.btn:focus-visible,.ch:focus-visible,.dc:focus-visible,.nav button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.btn.p{border:0;background:linear-gradient(135deg,#1a3f7a 0%,#2459a8 55%,#3b7bd8 100%);color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn.p:hover::after,.btn.p:focus-visible::after{transform:translateX(120%)}
+.btn.g{border:0;background:linear-gradient(135deg,#12804c,#1fae6b);color:#fff;box-shadow:0 10px 24px -10px rgba(22,138,82,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.w{border:0;background:linear-gradient(135deg,#1ebe5a,#34d674);color:#fff;box-shadow:0 10px 24px -10px rgba(37,211,102,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.d{background:var(--warnb);border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+.btn.lg{min-height:56px;font-size:1.08rem;border-radius:20px}
+#gbtn{min-height:58px;font-size:1.1rem;border-radius:20px;animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 14px 34px -6px rgba(59,123,216,.75),inset 0 1px 0 rgba(255,255,255,.28)}}
+.acts{gap:10px}
+.ch{border-radius:999px;padding:8px 14px;font-weight:600;background:var(--card);border:1.5px solid var(--line);transition:transform .18s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.ch:active{transform:scale(.94)}
+.ch.dsel.on{background:linear-gradient(135deg,#1a3f7a,#2f6bc4);border-color:transparent;box-shadow:0 6px 16px -6px rgba(29,69,128,.7)}
+input[type=text],input[type=date],input[type=number],select{border-radius:16px;min-height:48px;padding:0 14px;background:var(--inp);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+
+/* date strip + segmented */
+.dc{border-radius:18px;padding:8px 0 9px;background:var(--inp);border:1px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.dc:active{transform:scale(.93)}
+.dc.on{background:linear-gradient(160deg,#17356b,#2a65bd);box-shadow:var(--glow);transform:translateY(-2px)}
+.seg{background:var(--inp);border-radius:18px;padding:5px;border:1px solid var(--line)}
+.seg button{border-radius:14px;padding:11px;font-weight:700;transition:all .25s var(--ease)}
+.seg button.on{background:linear-gradient(135deg,#17356b,#2a65bd);box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* bottom nav: glass dock */
+.nav>div{background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-radius:28px;border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 40px -14px rgba(10,22,40,.45),inset 0 1px 0 rgba(255,255,255,.5);padding:7px}
+:root[data-theme=dark] .nav>div{border-color:rgba(255,255,255,.08);box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
+.nav button{border-radius:20px;padding:8px 0 7px;transition:all .3s var(--ease)}
+.nav button.on{background:linear-gradient(135deg,#17356b,#2a65bd);color:#fff;box-shadow:var(--glow);transform:translateY(-3px)}
+.nav button:active{transform:scale(.92)}
+.fab{background:linear-gradient(135deg,#e0c068,#b8922c);box-shadow:0 14px 30px -8px rgba(184,146,44,.8),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s var(--ease)}.fab:active{transform:scale(.9)}
+
+/* share sheet */
+#sheet .sh,.sheet{border-radius:30px 30px 0 0}
+.tile{transition:transform .2s var(--ease)}
+.tile>span:first-child,.tile .ic{border-radius:22px;box-shadow:0 12px 24px -10px rgba(10,22,40,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+
+.si{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.shb{display:inline-flex;align-items:center;gap:8px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -373,7 +430,7 @@ details[open]>summary{margin-bottom:10px}
 </div></nav>
 <div id="sheet" onclick="if(event.target===this)closeSh()"><div class="sb">
   <div class="grab noprint"></div>
-  <div class="sh-h noprint"><b>শেয়ার করুন</b><button class="x" onclick="closeSh()" aria-label="বন্ধ">✕</button></div>
+  <div class="sh-h noprint"><b class="shb"><svg class="si" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg> শেয়ার করুন</b><button class="x" onclick="closeSh()" aria-label="বন্ধ">✕</button></div>
   <div id="pc"></div>
   <div class="noprint">
     <div id="shw" style="display:none"><div class="seg" id="shl"></div><div class="mut" style="margin:2px 2px 4px">কোন কোন দিন শেয়ার হবে (ছুঁয়ে বাছুন):</div><div class="qk" id="shd" style="margin-bottom:10px"></div></div>
@@ -440,7 +497,8 @@ function sn(i){return snn(S[i]);}
 function snn(s){
   if(!s)return '—';
   const a=s.split('/'),r0=a[0].replace(/\s*\(.*?\)/g,'').replace(/কনস্টেবল/,'কং').trim();
-  const nm=(a.slice(1).join(' ')||'').replace(/[০-৯]+/g,'').replace(/মোঃ|মোসাঃ|জনাব|এস,|এম,/g,'').trim().split(/\s+/)[0]||'';
+  const w=(a.slice(1).join(' ')||'').replace(/[০-৯]+/g,'').replace(/মোঃ|মোসাঃ|জনাব|এস,|এম,/g,'').trim().split(/\s+/);
+  const nm=(/^(আল|আব্দুল|আবদুল|আব্দুর|আবু)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0])||'';
   return r0+(r0.endsWith('কং')?'/':' ')+nm;
 }
 function rel(d){const t=new Date(),p=x=>String(x).padStart(2,'0'),f=o=>{const x=new Date(t);x.setDate(x.getDate()+o);return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());};return d===f(1)?'আগামীকাল ':'';}
@@ -559,6 +617,7 @@ function cconn(){
 function cdis(){st.sync=null;st.syncOff=true;save();setStat('সংযোগ নেই',false);}
 
 
+const SHI='<svg class="si" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
 /* ===== নতুন UI ===== */
 let CUR='',ABS=[],CM='',SHD='',MODE='d',SEL=[],SCM='';
 const p2=x=>String(x).padStart(2,'0');
@@ -662,7 +721,7 @@ function renderHome(){
   if(!day){b='<div class="empty"><div class="ic">📋</div>এই দিনের ডিউটি এখনো বণ্টন হয়নি।<div class="acts"><button class="btn p" onclick="go(\'do\')">⚡ বণ্টন করুন</button></div></div>';}
   else{const cur=ni&&ni.d===CUR?ni.si:-1;
     st.shifts.forEach((s,si)=>{b+='<div class="sc'+(si===cur?' cur':'')+'"><span class="sk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div><div class="tm">'+EN(s.t)+'<em>'+s.n+(si===cur?' · চলছে':'')+'</em></div><div class="who">'+nameLines(day,si,me)+'</div></div></div>';});
-    b+='<div class="acts"><button class="btn p" onclick="openSh(CUR)">↗ শেয়ার / প্রিন্ট</button><button class="btn" onclick="go(\'do\')">✎ বদলান</button></div>';}
+    b+='<div class="acts"><button class="btn p" onclick="openSh(CUR)">'+SHI+' শেয়ার / প্রিন্ট</button><button class="btn" onclick="go(\'do\')">✎ বদলান</button></div>';}
   $('hday').innerHTML=b;
   $('me').innerHTML='<option value="">— নিজেকে বাছুন —</option>'+S.map((x,i)=>isAct(i)?'<option value="'+i+'"'+(me===i?' selected':'')+'>'+fnm(x)+'</option>':'').join('');
   let mw='';
@@ -701,7 +760,7 @@ function renderDo(){
       for(let p=0;p<st.per;p++){const v=(day.assign[si]||[])[p];
         h+='<div class="slot"><span>'+BN(p+1)+'</span><select onchange="chg(\''+d+'\','+si+','+p+',this.value)"><option value="">— বাছুন —</option>'+S.map((x,i)=>(isAct(i)||v===i)?'<option value="'+i+'"'+(v===i?' selected':'')+'>'+fnm(x)+'</option>':'').join('')+'</select></div>';}
     });
-    h+='<div class="acts">'+(day.fin?'<button class="btn" onclick="fin(\''+d+'\',false)">↩ খসড়ায় ফেরান</button>':'<button class="btn g" onclick="fin(\''+d+'\',true)">✔ ফাইনাল করুন</button>')+'<button class="btn p" onclick="openSh(\''+d+'\')">↗ শেয়ার</button></div></div>';
+    h+='<div class="acts">'+(day.fin?'<button class="btn" onclick="fin(\''+d+'\',false)">↩ খসড়ায় ফেরান</button>':'<button class="btn g" onclick="fin(\''+d+'\',true)">✔ ফাইনাল করুন</button>')+'<button class="btn p" onclick="openSh(\''+d+'\')">'+SHI+' শেয়ার</button></div></div>';
   }
   if(!W){const wl=wkDays().filter(k=>wkStart(k)===wkStart(d)&&st.days[k]);if(wl.length)h+=weekTable(wl,true);}
   $('out').innerHTML=h;
@@ -724,7 +783,7 @@ function weekTable(wd,auto){
     h+='<tr onclick="editDay(\''+k+'\')"'+(k===tk?' class="t"':'')+'><td class="d" style="color:'+dc(k)+';border-left:5px solid '+dc(k)+'">'+DY[x.getDay()].slice(0,3)+' '+BN(x.getDate())+(wd.some(z=>z.slice(0,7)!==k.slice(0,7))?'<small style="font-weight:400;color:var(--mut)"> '+MO[x.getMonth()].slice(0,3)+'</small>':'')+(y?'<i class="'+(y.fin?'f':'d')+'"></i>':'')+'</td>';
     st.shifts.forEach((s,si)=>{h+=y&&(y.assign||[])[si]?'<td class="x p" style="background:#fff">'+chips(y,si)+'</td>':'<td class="x e">—</td>';});
     h+='</tr>';});
-  return h+'</table></div><div class="acts"><button class="btn g" onclick="finWeek(\''+(auto?'a':'')+'\')">✔ সব ফাইনাল</button><button class="btn p" onclick="openShW(\''+(auto?'a':'')+'\')">↗ সাপ্তাহিক শেয়ার</button></div></div>';
+  return h+'</table></div><div class="acts"><button class="btn g" onclick="finWeek(\''+(auto?'a':'')+'\')">✔ সব ফাইনাল</button><button class="btn p" onclick="openShW(\''+(auto?'a':'')+'\')">'+SHI+' সাপ্তাহিক শেয়ার</button></div></div>';
 }
 function togAbs(i){const j=ABS.indexOf(i);if(j>=0)ABS.splice(j,1);else ABS.push(i);const y=st.days[CUR];if(y&&!y.fin){/* শুধু বণ্টনের সময় প্রযোজ্য */}renderDo();}
 function chg(d,si,p,v){st.days[d].assign[si][p]=v===''?undefined:+v;st.days[d].ts=Date.now();save();if(st.days[d].fin)toast('✔ ফাইনাল তালিকায় সংশোধন সেভ হয়েছে');}
@@ -765,7 +824,7 @@ async function hist(k){
   if(!y){$('hv').innerHTML='<div class="card empty">'+dstr(k)+' তারিখের কোনো ডিউটি সংরক্ষিত নেই।<div class="acts"><button class="btn p" onclick="CUR=\''+k+'\';go(\'do\')">⚡ এই দিনের বণ্টন</button></div></div>';return;}
   let h='<div class="card"><h3>'+dstr(k)+bdg(y)+'</h3>';
   st.shifts.forEach((s,si)=>{h+='<div class="sc"><span class="sk" style="background:'+COL[si%4]+'">'+BN(si+1)+'</span><div><div class="tm">'+EN(s.t)+'</div><div class="who">'+nameLines(y,si)+'</div></div></div>';});
-  h+='<div class="acts"><button class="btn p" onclick="openSh(\''+k+'\')">↗ শেয়ার / প্রিন্ট</button><button class="btn" onclick="CUR=\''+k+'\';go(\'do\')">✎ সম্পাদনা</button></div></div>';
+  h+='<div class="acts"><button class="btn p" onclick="openSh(\''+k+'\')">'+SHI+' শেয়ার / প্রিন্ট</button><button class="btn" onclick="CUR=\''+k+'\';go(\'do\')">✎ সম্পাদনা</button></div></div>';
   $('hv').innerHTML=h;
 }
 /* শেয়ার */
